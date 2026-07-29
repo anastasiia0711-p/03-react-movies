@@ -1,4 +1,4 @@
-// src/App.tsx (або src/components/App/App.tsx)
+
 import { useState } from 'react';
 import { Toaster, toast } from 'react-hot-toast';
 import { fetchMovies } from '../../services/movieService';
@@ -19,7 +19,7 @@ export function App() {
     setIsLoading(true);
     setIsError(false);
     
-    // Очищення попередньої колекції фільмів при новому пошуку
+    
     setMovies([]);
 
     try {

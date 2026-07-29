@@ -1,4 +1,4 @@
-// src/components/SearchBar/SearchBar.tsx
+
 import React from 'react';
 import toast from 'react-hot-toast';
 import css from './SearchBar.module.css';
@@ -8,19 +8,15 @@ interface SearchBarProps {
 }
 
 export const SearchBar: React.FC<SearchBarProps> = ({ onSubmit }) => {
-  const handleSubmit = (e: React.SyntheticEvent<HTMLFormElement>) => {
-    e.preventDefault();
-    
-    const form = e.currentTarget;
-    const queryInput = (form.elements.namedItem('query') as HTMLInputElement).value.trim();
+  const handleFormAction = (formData: FormData) => {
+    const query = (formData.get('query') as string)?.trim();
 
-    if (!queryInput) {
+    if (!query) {
       toast.error('Please enter your search query.');
       return;
     }
 
-    onSubmit(queryInput);
-    form.reset();
+    onSubmit(query);
   };
 
   return (
@@ -34,7 +30,8 @@ export const SearchBar: React.FC<SearchBarProps> = ({ onSubmit }) => {
         >
           Powered by TMDB
         </a>
-        <form className={css.form} onSubmit={handleSubmit}>
+        {}
+        <form className={css.form} action={handleFormAction}>
           <input
             className={css.input}
             type="text"
